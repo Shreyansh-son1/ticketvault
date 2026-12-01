@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:tv;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate.ddl-auto: create-drop
+  flyway:
+    enabled: false
+app:
+  jwt:
+    secret: test-secret-key-that-is-definitely-long-enough-32
+    ttl-minutes: 60

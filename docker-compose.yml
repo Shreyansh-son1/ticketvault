@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ticketvault
+      POSTGRES_USER: ticketvault
+      POSTGRES_PASSWORD: ticketvault
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ticketvault"]
+      interval: 5s
+      retries: 5
+
+  api:
+    build: .
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/ticketvault
+      JWT_SECRET: local-dev-secret-key-at-least-32-bytes-long
+    ports: ["8080:8080"]

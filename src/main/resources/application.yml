@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ticketvault}
+    username: ${DB_USER:ticketvault}
+    password: ${DB_PASSWORD:ticketvault}
+  jpa:
+    hibernate:
+      ddl-auto: validate      # Flyway owns the schema, never Hibernate
+    open-in-view: false       # avoid lazy loading in the view layer
+    properties:
+      hibernate:
+        jdbc.batch_size: 20
+        order_updates: true
+  flyway:
+    enabled: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-in-prod-this-must-be-at-least-32-bytes-long}
+    ttl-minutes: 120
+
+management:
+  endpoints.web.exposure.include: health,info,metrics
+
+logging:
+  level:
+    com.ticketvault: INFO
